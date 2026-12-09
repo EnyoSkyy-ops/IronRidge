@@ -6,7 +6,7 @@ function human(x,y,z,scale,f,t,mode='idle',face=1,armor=false,action=0,move='',r
  const heavy=f.weight==='Heavyweight'?1.14:f.weight==='Lightweight'?.88:1, muscle=heavy*(.9+Math.min(100,f.stats?.Strength||50)*.002);
  const a=clamp(action,0,1),kick=/kick/i.test(move),grapple=mode==='grapple'||/takedown|single leg|double leg|clinch|trip|body lock|sweep|guard|submission|drag|turn/i.test(move),hook=/hook|cut/i.test(move),upper=/uppercut|thrust/i.test(move);
  const strike=mode==='bag'?Math.pow(Math.max(0,Math.sin(t*5+x)),2):a, bob=Math.sin(t*5+x)*.025, crouch=(grapple?.20:0)+(grapple?.23*a:0), lean=(strike*(kick?-.12:.18)-reaction*.20)*face;
- const pt=(dx,dy,h)=>[x+dx*scale,y+dy*scale,z+h*scale];
+ const pt=(dx,dy,h)=>[x+dx*scale,y+dy*scale,z+h*scale]; const lead=face===1?1:0,rear=1-lead;
  const hip=pt(lean*.25,0,.86-crouch+bob), chest=pt(lean,0,1.39-crouch+bob), head=pt(lean-reaction*.09*face,0,1.75-crouch+bob);
  const sh=[pt(lean-.19*muscle,-.19,1.42-crouch+bob),pt(lean+.19*muscle,.19,1.42-crouch+bob)];
  const hips=[pt(-.12,-.12,.85-crouch+bob),pt(.12,.12,.85-crouch+bob)];
@@ -15,7 +15,7 @@ function human(x,y,z,scale,f,t,mode='idle',face=1,armor=false,action=0,move='',r
  if(grapple){knees[0]=pt(-.35,-.13,.32);knees[1]=pt(.35,.13,.32);}
  const elbows=[pt(lean-.27*face,-.22,1.11-crouch),pt(lean+.23*face,.22,1.16-crouch)];
  const hands=[pt(lean+.16*face,-.26,1.57-crouch),pt(lean+.32*face,.19,1.47-crouch)];
- if(!kick){let reach=grapple?.54:hook?.66:.87;hands[0]=pt(lean+face*(.16+reach*strike),-.26+(hook?.48*strike:0),1.57-crouch+(upper?.24*strike:0));elbows[0]=pt(lean+face*(-.27+.60*strike),-.22,1.11-crouch+.27*strike);if(grapple)hands[1]=pt(lean+face*(.32+.45*a),.19,1.32-crouch);}
+ if(!kick){let reach=grapple?.54:hook?.66:.87,arm=!armor&&!grapple?(/cross|uppercut/i.test(move)?rear:lead):0,side=arm===0?-1:1;hands[arm]=pt(lean+face*(.16+reach*strike),side*.26+(hook?-side*.48*strike:0),1.57-crouch+(upper?.24*strike:0));elbows[arm]=pt(lean+face*(-.27+.60*strike),side*.22,1.11-crouch+.27*strike);if(grapple)hands[1]=pt(lean+face*(.32+.45*a),.19,1.32-crouch);}
  if(reaction){hands[0]=pt(lean+.22*face,-.26,1.62-crouch);hands[1]=pt(lean+.25*face,.19,1.64-crouch);}
  function volume(p,q,w,c){const A=P(...p),B=P(...q),dx=B[0]-A[0],dy=B[1]-A[1],len=Math.hypot(dx,dy)||1,nx=-dy/len*w/2,ny=dx/len*w/2;let g=ctx.createLinearGradient(A[0]+nx,A[1]+ny,A[0]-nx,A[1]-ny);g.addColorStop(0,shade(c,.58));g.addColorStop(.43,c);g.addColorStop(1,shade(c,1.38));line(A,B,'#111116',w+Math.max(1,s*.025));line(A,B,g,w);}
  function sphere(p,rx,ry,c){const q=P(...p);let g=ctx.createRadialGradient(q[0]-rx*.32,q[1]-ry*.35,0,q[0],q[1],Math.max(rx,ry));g.addColorStop(0,shade(c,1.45));g.addColorStop(.6,c);g.addColorStop(1,shade(c,.52));ellipse(q[0],q[1],rx,ry,g);}
