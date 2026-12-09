@@ -1,11 +1,9 @@
 # Ironridge Fight Academy
-A browser-based multi-discipline fight gym manager. Open Ironridge_Fight_Academy.html or run `python -m http.server 8000` and visit http://localhost:8000/Ironridge_Fight_Academy.html. No install or build step is required.
 
-[Game design document and first QA assignment](https://app.notion.com/p/431d365c629a81aebd0accce225bdc86?pvs=204)
+Underground Prestige rebuild — development candidate. No build step or dependencies. Run `python -m http.server 8000` from the repository root and open http://localhost:8000/index.html. The original Ironridge_Fight_Academy.html is retained as a fallback.
 
-## Working on v1
-The HTML file is the source. RULES, EQUIP and plans define discipline weights, stations and coaching choices. fresh initializes the gym. train, book, matchStep and finish implement the main loop. The Canvas renderers are gymDraw, portraitDraw and fightDraw.
+[Original GDD and QA assignment](https://app.notion.com/p/431d365c629a81aebd0accce225bdc86?pvs=204) · [Rebuild design](docs/GDD.md) · [Agent instructions](AGENTS.md) · [QA](docs/QA.md).
 
-Keep the localStorage key ironridge-v1.0 and version 1 saves compatible. Use a consistent host and port for save tests. Export a save from Settings before testing a migration. An in-progress bout is transient.
+Source: src/game.js (simulation and UI), src/render.js (Canvas presentation), src/theme.css (styling), src/boot.js (startup). Classic scripts share globals; load in order. Work on branches, review changes, and run `node --check` on each JS file and `node --test tests/*.test.cjs` before merging.
 
-For handoff, include the source revision, behavior changed, how to reproduce it, and test results. Confirm significant gameplay or balance changes with EnyoSkyy before release.
+Save key ironridge-v1.0 and schema version 1 are unchanged. Export a backup from Settings before testing. Use the same browser origin (scheme, hostname, port) or import the JSON on a new host. In-progress bouts are transient. Main remains the legacy baseline; do not deploy without approval.
