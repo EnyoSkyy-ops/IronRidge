@@ -1,0 +1,3 @@
+# Ironridge — recovered design baseline
+Approved art: underground urban atmosphere, stylized isometric gym, muscular exaggerated athletes, premium black/steel/gold UI, ringside fight camera. Original projected Canvas 2D renderer retained for browser compatibility; true 3D assets are future work.
+Core loop: recruit, train, manage energy, upgrade equipment, book fights, earn cash/reputation, expand academy. Seven disciplines: Boxing, Kickboxing, MMA, Wrestling, Grappling, Armored Duel, Armored Grappling. Preserve existing simulation and economy. Save key ironridge-v1.0, schema version 1. Source is authority for exact balance values. No new mechanics approved.
