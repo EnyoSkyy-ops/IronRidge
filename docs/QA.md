@@ -1,0 +1,2 @@
+# Release gate
+Run node --check on all three JS files. Serve project locally, verify console clean and all tabs. Exercise recruitment, training, rest, equipment purchase/upgrade/placement, expansion, and each discipline through a complete bout. Export/import a version 1 save and compare all fields. Verify mobile and desktop layouts and ringside camera. Test reload and same-origin save persistence. No runtime tests have yet been executed.
