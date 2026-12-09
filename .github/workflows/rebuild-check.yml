@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --check src/game.js && node --check src/fighter-skin.js && node --check src/fight-motion.js && node --check src/fighters3d.js && node --check src/render.js && node --check src/boot.js
+      - run: node --check src/game.js && node --check src/fighter-skin.js && node --check src/fight-motion.js && node --check src/fighters3d.js && node --check src/render.js && node --check src/animation-lab.js && node --check src/boot.js
       - run: node --test tests/*.test.cjs
