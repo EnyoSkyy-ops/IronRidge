@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "0.1.0",
+  "FriendlyName": "Ironridge Cinematic Replay",
+  "Description": "Isolated presentation clock for paired combat replays",
+  "Category": "Gameplay",
+  "CanContainContent": true,
+  "Modules": [
+    {
+      "Name": "IronridgeReplay",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}
