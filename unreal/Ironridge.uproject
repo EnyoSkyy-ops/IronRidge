@@ -1,0 +1,18 @@
+{
+  "FileVersion": 3,
+  "Category": "Games",
+  "Description": "Ironridge cinematic MMA vertical slice",
+  "Modules": [
+    {
+      "Name": "Ironridge",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "IronridgeReplay",
+      "Enabled": true
+    }
+  ]
+}
